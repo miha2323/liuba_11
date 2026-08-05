@@ -1,0 +1,407 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    font-family: "Montserrat", sans-serif;
+
+    background-image:
+        url("https://i.ibb.co/FdhWcR9/IMG-5898.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+}
+
+
+body::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background: rgba(0, 0, 0, 0.42);
+
+    backdrop-filter: blur(2px);
+
+    z-index: 0;
+
+}
+
+
+/* ОСНОВНОЙ КОНТЕНТ */
+
+.container {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 90%;
+
+    max-width: 700px;
+
+    text-align: center;
+
+    animation: fade 1.4s ease;
+
+}
+
+
+h1 {
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 72px;
+
+    font-weight: 700;
+
+    color: white;
+
+    margin-bottom: 35px;
+
+}
+
+
+p {
+
+    color: white;
+
+    font-size: 27px;
+
+    font-weight: 300;
+
+    line-height: 1.7;
+
+    margin-bottom: 22px;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.4);
+
+}
+
+
+button {
+
+    margin-top: 45px;
+
+    padding: 18px 55px;
+
+    border: none;
+
+    border-radius: 60px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #b12731,
+            #7d151d
+        );
+
+    color: white;
+
+    font-size: 24px;
+
+    font-family: "Montserrat", sans-serif;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 35px rgba(177, 39, 49, 0.55);
+
+    transition: 0.35s;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+button:hover {
+
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 55px rgba(177, 39, 49, 0.8);
+
+}
+
+
+button:active {
+
+    transform: scale(0.96);
+
+}
+
+
+footer {
+
+    margin-top: 45px;
+
+    font-size: 18px;
+
+    color: white;
+
+    opacity: 0.85;
+
+}
+
+
+/* СТАРТОВЫЙ ЭКРАН */
+
+#startScreen {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    z-index: 99999;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    background-image:
+        url("https://i.ibb.co/FdhWcR9/IMG-5898.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+
+}
+
+
+#startScreen::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background:
+        rgba(0, 0, 0, 0.50);
+
+}
+
+
+.start-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    max-width: 600px;
+
+    animation: fade 1.4s ease;
+
+}
+
+
+.start-content h2 {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 72px;
+
+    font-weight: 700;
+
+    color: white;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.5);
+
+}
+
+
+.start-content p {
+
+    color: white;
+
+    font-size: 27px;
+
+    font-weight: 300;
+
+    line-height: 1.5;
+
+    margin-bottom: 35px;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.5);
+
+}
+
+
+.start-content button {
+
+    margin-top: 0;
+
+}
+
+
+/* АНИМАЦИЯ */
+
+@keyframes fade {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* ЛЕПЕСТКИ */
+
+.petal {
+
+    position: absolute;
+
+    top: -50px;
+
+    width: 18px;
+
+    height: 18px;
+
+    background: #d41d33;
+
+    border-radius:
+        80% 0 80% 0;
+
+    opacity: 0.8;
+
+    animation:
+        fall linear infinite;
+
+    z-index: 1;
+
+}
+
+
+@keyframes fall {
+
+    0% {
+
+        transform:
+            translateY(-80px)
+            rotate(0deg);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(110vh)
+            translateX(80px)
+            rotate(360deg);
+
+    }
+
+}
+
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 600px) {
+
+    h1 {
+
+        font-size: 55px;
+
+    }
+
+
+    .start-content h2 {
+
+        font-size: 55px;
+
+    }
+p {
+
+        font-size: 21px;
+
+    }
+
+
+    .start-content p {
+
+        font-size: 21px;
+
+    }
+
+
+    button {
+
+        font-size: 19px;
+
+        padding:
+            16px 35px;
+
+    }
+
+}
